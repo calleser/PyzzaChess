@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
+        <script src="../js/sessao.js" defer></script>
         <script src="../js/game.js" defer></script>
         <title>PyzzaChess | Game</title>
     </head>
@@ -18,11 +19,28 @@
                 <li><a href="index.html" >Home</a></li>
                 <li><a href="game.html" >Play</a></li>
             </ul>
+            <div id="usuario-menu"></div>
 
         </nav>
 
         <main>
-            <section>
+            <section id="jogo">
+
+                <h2>Você (brancas) vs Stockfish</h2>
+
+                <div id="controles">
+                    <label for="nivel">Nível do bot:</label>
+                    <select id="nivel">
+                        <option value="0">0 - Iniciante</option>
+                        <option value="3" selected>3 - Fácil</option>
+                        <option value="8">8 - Médio</option>
+                        <option value="14">14 - Difícil</option>
+                        <option value="20">20 - Máximo</option>
+                    </select>
+                    <button class="login" onclick="novoJogo()">Nova partida</button>
+                </div>
+
+                <p id="status">Carregando...</p>
 
                 <div id="tabuleiro"></div>
 

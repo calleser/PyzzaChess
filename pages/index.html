@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
         <title>PyzzaChess | Home</title>
+        <script src="../js/sessao.js" defer></script>
         <script src="../js/cadastro.js" defer></script>
     </head>
 
@@ -19,6 +20,7 @@
                 <li><a href="index.html" >Home</a></li>
                 <li><a href="game.html" >Play</a></li>
             </ul>
+            <div id="usuario-menu"></div>
 
         </nav>
 
@@ -28,17 +30,20 @@
                 <h2>Xadrez? Pizza? Por quê?</h2>
                 <p>Porque até quando é ruim, ainda assim é bom!</p>
                 <p>Se você jogar mal ou se a pizza vier meio fria, você ainda aproveita o momento. A diferença é que ninguém chora quando a borda de catupiry é sacrificada no começo do jogo.</p>
-                
-                
-                <p>Click <a href="about.html" >here</a> for the full content page of the website and how to play chess.</p>
 
                 <img src="../assets/chess-air.png" alt="chess board">
             </section>
             
             <section id="register">
-                <h2>Registro de conta</h2>
+                <h2>Entrar ou criar conta</h2>
 
-                <div class="opcoes">
+                <div id="ja-logado" style="display: none;">
+                    <p>Você já está logado como <b id="nome-logado"></b>.</p>
+                    <a href="game.html"><button class="login">Jogar agora</button></a>
+                    <button class="login" onclick="sair()">Sair</button>
+                </div>
+
+                <div class="opcoes" id="formulario">
 
                     <div>
                         <h3 class="subtitulos">Username</h3>
@@ -49,8 +54,11 @@
                         <h3 class="subtitulos">Senha</h3>
                         <input class="login" type="password" id="senha" placeholder="Adicionar senha forte..." onfocus="voltar('senha')">
                     </div>
+
                     <div>
-                        <button class="login" onclick="verificar()">Cadastrar-se</button>
+                        <button class="login" onclick="entrar()">Entrar</button>
+                        <button class="login" onclick="cadastrar()">Cadastrar-se</button>
+                    </div>
                 </div>
 
             </section>

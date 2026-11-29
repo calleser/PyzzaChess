@@ -1,1 +1,4 @@
 /.venv
+api/cadastro.json
+api/sessoes.json
+__pycache__/

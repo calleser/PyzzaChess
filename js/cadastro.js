@@ -1,14 +1,12 @@
 id_username = document.getElementById("username")
 id_senha = document.getElementById("senha")
 
-const API_URL = "http://127.0.0.1:5000/cadastro"
-
 function verificar(){
     username = id_username.value
     senha = id_senha.value
 
     tudo_certo = true
-    
+
     if (username == ''){
         alert("Preencha o username.")
         id_username.style.backgroundColor = "red"
@@ -21,23 +19,48 @@ function verificar(){
         tudo_certo = false
     }
 
-    if (tudo_certo){
-        alert("Conta registrada com sucesso, logando...")
-        cadastrar();
-    }
+    return tudo_certo
 }
 
 async function cadastrar(){
-    await fetch(API_URL, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-            username: username,
-            senha: senha
-        })
-    })
+    if (!verificar()) return
+
+    const r = await api("/cadastro", "POST", { username: username, senha: senha })
+
+    if (r.ok) {
+        salvarSessao(r.dados.token, r.dados.username)
+        alert("Conta registrada com sucesso, logando...")
+        window.location.href = "game.html"
+    } else {
+        alert(r.dados.erro)
+    }
+}
+
+async function entrar(){
+    if (!verificar()) return
+
+    const r = await api("/login", "POST", { username: username, senha: senha })
+
+    if (r.ok) {
+        salvarSessao(r.dados.token, r.dados.username)
+        window.location.href = "game.html"
+    } else {
+        alert(r.dados.erro)
+    }
 }
 
 function voltar(id){
     document.getElementById(id).style.backgroundColor = "white"
 }
+
+// se ja estiver logado, esconde o formulario
+async function iniciar(){
+    const logado = await atualizarMenu()
+    if (logado) {
+        document.getElementById("formulario").style.display = "none"
+        document.getElementById("ja-logado").style.display = "block"
+        document.getElementById("nome-logado").textContent = logado
+    }
+}
+
+iniciar()
